@@ -7,11 +7,12 @@ from dotenv import load_dotenv
 import json, os
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-# Loading API key from a dotenv file.
+# Loading environment variables if needed
 load_dotenv(dotenv_path='apikey.env')
 
 # read the medical report
-with open("Medical Reports\Medical Rerort - Michael Johnson - Panic Attack Disorder.txt", "r") as file:
+report_path = os.path.join("Medical Reports", "Medical Rerort - Michael Johnson - Panic Attack Disorder.txt")
+with open(report_path, "r") as file:
     medical_report = file.read()
 
 
@@ -43,16 +44,17 @@ team_agent = MultidisciplinaryTeam(
 
 # Run the MultidisciplinaryTeam agent to generate the final diagnosis
 final_diagnosis = team_agent.run()
-final_diagnosis_text = "### Final Diagnosis:\n\n" + final_diagnosis
-txt_output_path = "results/final_diagnosis.txt"
+if final_diagnosis is None:
+    print("Failed to generate final diagnosis due to API errors.")
+else:
+    final_diagnosis_text = "### Final Diagnosis:\n\n" + final_diagnosis
+    txt_output_path = "results/final_diagnosis.txt"
 
-# Ensure the directory exists
-os.makedirs(os.path.dirname(txt_output_path), exist_ok=True)
+    # Ensure the directory exists
+    os.makedirs(os.path.dirname(txt_output_path), exist_ok=True)
 
-# Write the final diagnosis to the text file
-with open(txt_output_path, "w") as txt_file:
-    txt_file.write(final_diagnosis_text)
+    # Write the final diagnosis to the text file
+    with open(txt_output_path, "w") as txt_file:
+        txt_file.write(final_diagnosis_text)
 
-print(f"Final diagnosis has been saved to {txt_output_path}")
-
-
+    print(f"Final diagnosis has been saved to {txt_output_path}")
