@@ -19,7 +19,7 @@ be uploaded or referenced.
 
 ### 1. Fork and Clone
 ```bash
-git clone https://github.com/<your-username>/AI-Agents-for-Medical-Diagnostics.git
+git clone https://github.com/syedmusadiqhussain/AI-Agents-for-Medical-Diagnostics.git
 cd AI-Agents-for-Medical-Diagnostics
 ```
 
@@ -35,10 +35,7 @@ Create a virtual environment and install requirements:
 pip install -r requirements.txt
 ```
 
-Add your `.env` file locally (never commit it!):
-```
-OPENAI_API_KEY=your_key_here
-```
+Install and set up Ollama with the Llama 3.1 model (see README.md for details).
 
 ### 4. Make Your Changes
 You can contribute in several ways:

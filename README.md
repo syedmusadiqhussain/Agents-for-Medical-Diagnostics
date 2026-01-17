@@ -13,17 +13,17 @@ It is **not intended for clinical use**.
 
 ## ✨ What’s New (Latest Update)
 
-- Added **MIT License**  
-- Fixed bugs and updated `requirements.txt`  
-- Added `.gitignore`  
-- Upgraded core LLM to **GPT-5**  
+- Added **MIT License**
+- Fixed bugs and updated `requirements.txt`
+- Added `.gitignore`
+- Updated to use local **Llama 3.1** model via Ollama for offline AI processing
 
 ---
 
 ## 🚀 How It Works
 
-In the current version, we use **three AI agents (GPT-5)**, each specializing in a different aspect of medical analysis.  
-A medical report is passed to all agents, which run **in parallel (threading)** and return their findings.  
+In the current version, we use **three AI agents (Llama 3.1 via Ollama)**, each specializing in a different aspect of medical analysis.
+A medical report is passed to all agents, which run **in parallel (threading)** and return their findings.
 The outputs are then combined and summarized into **three possible health issues** with reasoning.
 
 ### AI Agents
@@ -51,24 +51,23 @@ The outputs are then combined and summarized into **three possible health issues
 
 ## ⚡ Quickstart
 
-1. **Clone the repo:**
+1. **Install Ollama:** Download and install Ollama from https://ollama.ai/
+2. **Pull the Llama 3.1 model:**
    ```bash
-   git clone https://github.com/ahmadvh/AI-Agents-for-Medical-Diagnostics.git
+   ollama pull llama3.1
+   ```
+3. **Clone the repo:**
+   ```bash
+   git clone https://github.com/syedmusadiqhussain/AI-Agents-for-Medical-Diagnostics.git
    cd AI-Agents-for-Medical-Diagnostics
    ```
-2. **Create a virtual environment and install dependencies:**
+4. **Create a virtual environment and install dependencies:**
     ```bash
     python -m venv venv
     source venv/bin/activate  # On Windows: venv\Scripts\activate
     pip install -r requirements.txt
     ```
-3. **Set up your API credentials:**
-    - Create a file named apikey.env in the project root.
-    - Add your OpenAI (or other LLM provider) credentials:
-    ```bash
-    OPENAI_API_KEY=your_api_key_here
-    ```
-4. **Run the system:** `python main.py`
+5. **Run the system:** `python Main.py`
 ---
 
 ## 🔮 Future Enhancements
